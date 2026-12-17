@@ -1,0 +1,19 @@
+{
+  "name": "discord-ai-bot",
+  "version": "1.0.0",
+  "description": "AI brainstorming partner bot for Discord, powered by Groq (swappable LLM provider)",
+  "main": "src/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "groq-sdk": "^1.6.0"
+  }
+}

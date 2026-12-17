@@ -1,0 +1,22 @@
+name: Keep alive
+
+# Render free tier menidurkan web service kalau 15 menit tidak ada request.
+# Workflow ini mengetuk health check tiap 10 menit supaya bot tetap online.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Ping health check
+        env:
+          URL: ${{ vars.HEALTH_URL }}
+        run: |
+          if [ -z "$URL" ]; then
+            echo "Variable HEALTH_URL belum diisi di Settings → Secrets and variables → Actions → Variables"
+            exit 0
+          fi
+          curl -fsS --max-time 30 "$URL" || echo "Ping gagal, Render mungkin sedang bangun dari tidur"
