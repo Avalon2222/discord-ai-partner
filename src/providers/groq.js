@@ -15,6 +15,8 @@ export function createGroqProvider({ apiKey, model }) {
         model,
         max_tokens: maxTokens,
         temperature: 0.7,
+        // Model gpt-oss "berpikir" dulu; effort rendah supaya jawaban cepat dan hemat token.
+        ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
         messages: [{ role: "system", content: system }, ...messages],
       });
       return completion.choices?.[0]?.message?.content?.trim() ?? "";

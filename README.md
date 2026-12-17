@@ -29,7 +29,7 @@ Tes unit: `npm test`.
 | `DISCORD_TOKEN` | | Token bot dari [Discord Developer Portal](https://discord.com/developers/applications), tab Bot |
 | `LLM_PROVIDER` | `groq` | `groq` atau `anthropic` |
 | `GROQ_API_KEY` | | Dari [console.groq.com/keys](https://console.groq.com/keys) |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Model Groq yang dipakai |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Model Groq yang dipakai |
 | `ANTHROPIC_API_KEY` | | Hanya kalau `LLM_PROVIDER=anthropic` |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Model Claude yang dipakai |
 | `BOT_NAME` | `Partner` | Nama bot di system prompt |
