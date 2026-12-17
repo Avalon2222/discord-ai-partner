@@ -19,6 +19,10 @@ test("stripMention removes both mention forms", () => {
   assert.equal(stripMention("<@123> halo <@!123> bro", "123"), "halo  bro");
 });
 
+test("stripMention removes the bot's managed role mention", () => {
+  assert.equal(stripMention("<@&999> kasih ide", "123", "999"), "kasih ide");
+});
+
 test("ChannelMemory keeps only the last N messages per channel", () => {
   const mem = new ChannelMemory(3);
   for (let i = 0; i < 5; i++) mem.push("a", "user", `m${i}`);

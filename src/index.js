@@ -37,7 +37,11 @@ const client = new Client({
 
 function shouldReply(message, botUser) {
   if (message.channel.type === ChannelType.DM) return true;
-  if (message.mentions.has(botUser, { ignoreEveryone: true, ignoreRoles: true })) return true;
+  if (message.mentions.users.has(botUser.id)) return true;
+  // Discord membuat role otomatis bernama sama dengan bot. Kalau yang dipilih di
+  // autocomplete adalah role itu, mention-nya berbentuk <@&roleId>, bukan <@userId>.
+  const botRoleId = message.guild?.members.me?.roles.botRole?.id;
+  if (botRoleId && message.mentions.roles.has(botRoleId)) return true;
   if (ALWAYS_REPLY_CHANNELS.has(message.channelId)) return true;
   if (message.reference && message.mentions.repliedUser?.id === botUser.id) return true;
   return false;
@@ -51,7 +55,8 @@ client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
   if (!shouldReply(message, client.user)) return;
 
-  const text = stripMention(message.content, client.user.id);
+  const botRoleId = message.guild?.members.me?.roles.botRole?.id;
+  const text = stripMention(message.content, client.user.id, botRoleId);
 
   if (/^(reset|lupain|clear)$/i.test(text)) {
     memory.clear(message.channelId);

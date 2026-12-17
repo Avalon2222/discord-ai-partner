@@ -13,7 +13,9 @@ export function splitMessage(text, limit = 1900) {
   return chunks;
 }
 
-/** Hapus mention bot dari isi pesan supaya model tidak bingung. */
-export function stripMention(content, botId) {
-  return content.replace(new RegExp(`<@!?${botId}>`, "g"), "").trim();
+/** Hapus mention bot (user maupun role bawaannya) dari isi pesan supaya model tidak bingung. */
+export function stripMention(content, botId, botRoleId) {
+  let out = content.replace(new RegExp(`<@!?${botId}>`, "g"), "");
+  if (botRoleId) out = out.replace(new RegExp(`<@&${botRoleId}>`, "g"), "");
+  return out.trim();
 }
